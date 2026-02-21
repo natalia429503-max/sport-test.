@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест: Какой вид спорта вам подходит?</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #f0f8ff, #ffffff);
+    color: #333;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+    color: #0073e6;
+}
+.question {
+    background: #e6f2ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+.question p { font-weight: bold; }
+.options label {
+    display: block;
+    margin: 5px 0;
+    cursor: pointer;
+}
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    font-size: 16px;
+    background-color: #0073e6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #005bb5;
+}
+.result {
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    color: #0073e6;
+}
+</style>
+</head>
+<body>
+
+<h1>Какой вид спорта вам подходит?</h1>
+
+<form id="quiz">
+
+<!-- Пример 1 вопроса -->
+<div class="question">
+<p>1. Вы предпочитаете тренироваться:</p>
+<div class="options">
+<label><input type="radio" name="q1" value="run,cycling,tennis"> В одиночку</label>
+<label><input type="radio" name="q1" value="football,basketball"> В команде</label>
+<label><input type="radio" name="q1" value="power"> В зале</label>
+</div>
+</div>
+
+<!-- Повторить аналогично для всех 20 вопросов -->
+<!-- Для примера добавим 20 вопросов с разными вариантами -->
+
+<!-- Вопросы 2-20 упрощённо -->
+<div class="question"><p>2. Ваша цель:</p>
+<div class="options">
+<label><input type="radio" name="q2" value="power"> Сила</label>
+<label><input type="radio" name="q2" value="run,cycling"> Выносливость</label>
+<label><input type="radio" name="q2" value="swimming,art_martial"> Гибкость</label>
+</div></div>
+
+<!-- ... вопросы 3-20 ... -->
+<div class="question"><p>3. Любите ли вы скорость?</p>
+<div class="options">
+<label><input type="radio" name="q3" value="basketball,football,run"> Да</label>
+<label><input type="radio" name="q3" value="swimming,power"> Нет</label>
+</div></div>
+
+<!-- для наглядности можно скопировать блоки и менять вопросы и варианты -->
+
+<button type="button" onclick="showResult()">Узнать результат</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<script>
+function showResult() {
+    let scores = {
+        run:0, swimming:0, football:0, basketball:0,
+        art_martial:0, tennis:0, power:0, cycling:0
+    };
+
+    const answers = document.querySelectorAll('input[type=radio]:checked');
+    answers.forEach(a => {
+        a.value.split(',').forEach(s => {
+            scores[s]++;
+        });
+    });
+
+    let max = Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
+
+    let sportText = {
+        run:"🏃 Вам подходит бег",
+        swimming:"🏊 Вам подходит плавание",
+        football:"⚽ Вам подходит футбол",
+        basketball:"🏀 Вам подходит баскетбол",
+        art_martial:"🥋 Вам подходят боевые искусства",
+        tennis:"🎾 Вам подходит теннис",
+        power:"🏋️ Вам подходит силовой спорт",
+        cycling:"🚴 Вам подходит велоспорт"
+    };
+
+    document.getElementById("result").innerText = sportText[max];
+}
+</script>
+
+</body>
+</html>
